@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folio Desk — Physical Book PDF Reader</title>
+  <link rel="stylesheet" href="vendor/pdfjs/pdf_viewer.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="racks.css" />
+  <link rel="stylesheet" href="control-centre.css" />
+</head>
+<body class="ambience-lamp perspective-active view-racks" data-spread="double" data-paper="wove" data-table="walnut" data-font="original">
+  <!-- Desk Surface & Ambience Layer -->
+  <div id="desk-environment" aria-hidden="true">
+    <div class="wood-grain"></div>
+    <div class="library-desk-backdrop"></div>
+
+    <!-- Mode 1: 1700s/1800s London Night Library — Candle Lamp Inside a Glass Vase -->
+    <div class="lamp-scene">
+      <div class="lamp-ambient-glow"></div>
+      <div class="lamp-light-pool"></div>
+
+      <div class="candle-vase-fixture">
+        <div class="candle-table-shadow"></div>
+        <div class="candle-halo"></div>
+        <svg class="candle-vase-svg" viewBox="0 0 220 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Aged brass saucer base -->
+            <radialGradient id="brassSaucerTop" cx="45%" cy="38%" r="60%">
+              <stop offset="0%" stop-color="#c9964a" />
+              <stop offset="38%" stop-color="#7c5220" />
+              <stop offset="76%" stop-color="#3a230d" />
+              <stop offset="100%" stop-color="#190e05" />
+            </radialGradient>
+            <linearGradient id="brassRim" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3c240d" />
+              <stop offset="22%" stop-color="#cf9b4f" />
+              <stop offset="50%" stop-color="#f2c97d" />
+              <stop offset="78%" stop-color="#7d5320" />
+              <stop offset="100%" stop-color="#281607" />
+            </linearGradient>
+
+            <!-- Beeswax / Tallow candle body with warm subsurface glow from flame -->
+            <linearGradient id="waxBody" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffdfa0" />
+              <stop offset="24%" stop-color="#f0bd6a" />
+              <stop offset="58%" stop-color="#b7823a" />
+              <stop offset="100%" stop-color="#5d3b16" />
+            </linearGradient>
+            <linearGradient id="waxSideShade" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2e1b08" stop-opacity="0.52" />
+              <stop offset="28%" stop-color="#ffd580" stop-opacity="0.16" />
+              <stop offset="54%" stop-color="#fff0c4" stop-opacity="0.28" />
+              <stop offset="82%" stop-color="#4d2c0e" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#1f1206" stop-opacity="0.62" />
+            </linearGradient>
+            <radialGradient id="waxPool" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#fff8d6" />
+              <stop offset="50%" stop-color="#ffbe55" />
+              <stop offset="100%" stop-color="#b87625" />
+            </radialGradient>
+
+            <!-- Glass Hurricane Vase gradients -->
+            <linearGradient id="glassTint" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffd694" stop-opacity="0.22" />
+              <stop offset="14%" stop-color="#fff3d6" stop-opacity="0.14" />
+              <stop offset="32%" stop-color="#1c1108" stop-opacity="0.06" />
+              <stop offset="72%" stop-color="#201408" stop-opacity="0.08" />
+              <stop offset="88%" stop-color="#ffdfb0" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#ffc570" stop-opacity="0.28" />
+            </linearGradient>
+            <linearGradient id="glassSootTop" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#150d06" stop-opacity="0.48" />
+              <stop offset="18%" stop-color="#2d1908" stop-opacity="0.16" />
+              <stop offset="45%" stop-color="#ffcf78" stop-opacity="0.04" />
+              <stop offset="100%" stop-color="#ffb84d" stop-opacity="0.14" />
+            </linearGradient>
+            <radialGradient id="flameHalo" cx="50%" cy="55%" r="50%">
+              <stop offset="0%" stop-color="#fff3c4" stop-opacity="0.92" />
+              <stop offset="28%" stop-color="#ffba42" stop-opacity="0.58" />
+              <stop offset="62%" stop-color="#ff8014" stop-opacity="0.20" />
+              <stop offset="100%" stop-color="#ff6600" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="flameOuter" x1="50%" y1="100%" x2="50%" y2="0%">
+              <stop offset="0%" stop-color="#e85d04" />
+              <stop offset="35%" stop-color="#ff9f1c" />
+              <stop offset="75%" stop-color="#ffe066" />
+              <stop offset="100%" stop-color="#fff8d6" />
+            </linearGradient>
+            <linearGradient id="flameInner" x1="50%" y1="100%" x2="50%" y2="0%">
+              <stop offset="0%" stop-color="#3b6ea5" stop-opacity="0.72" />
+              <stop offset="28%" stop-color="#ffe8a3" />
+              <stop offset="78%" stop-color="#fffdf0" />
+              <stop offset="100%" stop-color="#ffffff" />
+            </linearGradient>
+            <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="8" />
+            </filter>
+            <filter id="flameBlur" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="3.2" />
+            </filter>
+          </defs>
+
+          <!-- Brass chamberstick saucer base -->
+          <ellipse cx="110" cy="242" rx="78" ry="26" fill="rgba(0,0,0,0.62)" />
+          <!-- Curved brass carry ring handle -->
+          <path d="M 180 232 C 206 232, 208 214, 186 210 C 176 208, 174 220, 180 226"
+                fill="none" stroke="url(#brassRim)" stroke-width="5.5" stroke-linecap="round" />
+          <ellipse cx="110" cy="236" rx="74" ry="23" fill="url(#brassRim)" />
+          <ellipse cx="110" cy="232" rx="72" ry="21" fill="url(#brassSaucerTop)" stroke="rgba(255,219,145,0.35)" stroke-width="1" />
+          <ellipse cx="110" cy="229" rx="54" ry="15" fill="rgba(24,14,6,0.45)" />
+
+          <!-- Inner brass candle collar -->
+          <path d="M 80 218 L 80 230 A 30 9 0 0 0 140 230 L 140 218 Z" fill="url(#brassRim)" />
+          <ellipse cx="110" cy="218" rx="30" ry="8.5" fill="#9c6a2c" stroke="rgba(255,222,150,0.35)" stroke-width="0.8" />
+
+          <!-- Glass vase back wall tint -->
+          <path d="M 60 54 C 46 112, 46 184, 62 224 A 48 14 0 0 0 158 224 C 174 184, 174 112, 160 54 Z"
+                fill="url(#glassTint)" />
+          <ellipse cx="110" cy="54" rx="50" ry="12" fill="rgba(255,228,175,0.08)" stroke="rgba(255,232,184,0.34)" stroke-width="1.4" />
+
+          <!-- Warm light blooming inside the glass vase -->
+          <circle class="svg-inner-glow" cx="110" cy="118" r="64" fill="url(#flameHalo)" filter="url(#softGlow)" />
+
+          <!-- Pillar Beeswax Candle -->
+          <g class="candle-body-group">
+            <path d="M 85 142 L 85 219 A 25 7.5 0 0 0 135 219 L 135 142 Z" fill="url(#waxBody)" />
+            <path d="M 85 142 L 85 219 A 25 7.5 0 0 0 135 219 L 135 142 Z" fill="url(#waxSideShade)" />
+            <!-- Wax drips -->
+            <path d="M 92 146 C 91 160, 94 166, 94 176 C 94 180, 98 180, 98 173 C 98 164, 99 154, 99 147 Z"
+                  fill="rgba(255,230,175,0.62)" />
+            <path d="M 121 146 C 122 158, 119 164, 120 183 C 120 187, 125 186, 125 181 C 125 167, 127 156, 126 146 Z"
+                  fill="rgba(238,195,122,0.52)" />
+            <path d="M 103 148 C 103 156, 106 161, 105 164 C 105 167, 109 167, 109 162 L 109 148 Z"
+                  fill="rgba(255,240,196,0.58)" />
+            <!-- Melted wax top cup -->
+            <ellipse cx="110" cy="142" rx="25" ry="7.2" fill="url(#waxPool)" stroke="rgba(255,244,204,0.65)" stroke-width="0.9" />
+            <!-- Wick -->
+            <path d="M 110 142 C 110 136, 111.5 132, 112 128" stroke="#1e130b" stroke-width="2.1" stroke-linecap="round" fill="none" />
+            <circle cx="112" cy="128.5" r="1.6" fill="#ff7b29" />
+          </g>
+
+          <!-- Flickering Candle Flame -->
+          <g class="candle-flame-group">
+            <ellipse cx="111" cy="112" rx="22" ry="30" fill="url(#flameHalo)" filter="url(#flameBlur)" />
+            <path d="M 111 131 C 99 124, 100 104, 110 86 C 112 82, 114 86, 116 93 C 123 108, 122 125, 111 131 Z"
+                  fill="url(#flameOuter)" />
+            <path d="M 111 129 C 104 124, 105 112, 110.5 100 C 113 104, 118 117, 111 129 Z"
+                  fill="url(#flameInner)" />
+          </g>
+
+          <!-- Front Glass Vase Walls & Specular Reflections -->
+          <path d="M 60 54 C 46 112, 46 184, 62 224 A 48 14 0 0 0 158 224 C 174 184, 174 112, 160 54"
+                fill="url(#glassSootTop)" stroke="rgba(255,228,176,0.38)" stroke-width="1.5" />
+          <!-- Left curved highlight streak -->
+          <path d="M 69 68 C 58 118, 59 175, 71 214"
+                fill="none" stroke="rgba(255,244,218,0.42)" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M 76 74 C 68 118, 69 168, 78 206"
+                fill="none" stroke="rgba(255,235,190,0.18)" stroke-width="1.6" stroke-linecap="round" />
+          <!-- Right warm candle-refraction edge -->
+          <path d="M 151 70 C 161 118, 160 175, 148 214"
+                fill="none" stroke="rgba(255,212,130,0.32)" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Front rim lip highlights -->
+          <path d="M 60 54 A 50 12 0 0 0 160 54"
+                fill="none" stroke="rgba(255,240,204,0.46)" stroke-width="1.6" />
+          <!-- Base rim sitting inside brass saucer -->
+          <path d="M 62 224 A 48 14 0 0 0 158 224"
+                fill="none" stroke="rgba(255,220,145,0.42)" stroke-width="1.6" />
+        </svg>
+      </div>
+
+      <div class="lamp-vignette"></div>
+    </div>
+
+    <!-- Mode 2: Bright Sunny 11 AM Morning Sunlight with Georgian Window Shadows -->
+    <div class="sunlight-scene">
+      <div class="sun-ambient-wash"></div>
+      <div class="sun-rays-container">
+        <div class="sun-ray ray-1"></div>
+        <div class="sun-ray ray-2"></div>
+        <div class="sun-ray ray-3"></div>
+        <div class="sun-ray ray-4"></div>
+      </div>
+      <!-- Realistic diagonally-projected casement window pane & leaf shadows -->
+      <svg class="window-shadow-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="windowSoftBlur" x="-15%" y="-15%" width="130%" height="130%">
+            <feGaussianBlur stdDeviation="11" />
+          </filter>
+          <filter id="leafSoftBlur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6.5" />
+          </filter>
+          <mask id="windowPaneMask">
+            <rect x="0" y="0" width="1440" height="900" fill="white" />
+            <!-- Perspective 6-pane Georgian window cutout letting bright sunbeams stream through -->
+            <g transform="translate(80, -40) rotate(14) skewX(-18)">
+              <polygon points="80,60 440,86 430,360 66,320" fill="black" />
+              <polygon points="484,90 834,116 818,396 472,364" fill="black" />
+              <polygon points="878,120 1218,144 1196,430 860,400" fill="black" />
+              <polygon points="60,366 426,406 414,710 40,660" fill="black" />
+              <polygon points="468,412 814,444 796,760 456,716" fill="black" />
+              <polygon points="856,448 1192,478 1170,806 838,766" fill="black" />
+            </g>
+          </mask>
+        </defs>
+        <!-- Soft shaded room surround & crisp window mullions -->
+        <rect x="0" y="0" width="1440" height="900" fill="rgba(76, 48, 22, 0.42)" mask="url(#windowPaneMask)" filter="url(#windowSoftBlur)" />
+        <!-- Gently swaying botanical leaf shadows cast onto the sunlit window panes -->
+        <g class="window-leaf-shadows" filter="url(#leafSoftBlur)" fill="rgba(68, 46, 22, 0.24)">
+          <path d="M 190 90 C 235 120, 290 132, 345 124 C 312 160, 250 165, 190 90 Z" />
+          <path d="M 250 140 C 310 156, 360 194, 386 244 C 328 228, 272 192, 250 140 Z" />
+          <path d="M 140 165 C 195 190, 240 228, 258 278 C 204 260, 158 222, 140 165 Z" />
+          <path d="M 320 60 C 378 78, 420 112, 444 158 C 388 144, 344 108, 320 60 Z" />
+          <path d="M 102 248 C 148 260, 186 290, 206 332 C 158 318, 120 288, 102 248 Z" />
+        </g>
+      </svg>
+      <div class="window-mullion-shadow"></div>
+      <div class="dust-motes">
+        <span class="mote m1"></span>
+        <span class="mote m2"></span>
+        <span class="mote m3"></span>
+        <span class="mote m4"></span>
+        <span class="mote m5"></span>
+        <span class="mote m6"></span>
+      </div>
+    </div>
+
+    <!-- Mode 4: Modern Yellow Study Lamp -->
+    <div class="study-scene">
+      <div class="study-ambient-glow"></div>
+      <div class="study-light-cone"></div>
+      <div class="study-fixture">
+        <svg class="study-lamp-svg" viewBox="0 0 210 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="studyMatte" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#171719" />
+              <stop offset="40%" stop-color="#34353a" />
+              <stop offset="72%" stop-color="#222327" />
+              <stop offset="100%" stop-color="#101012" />
+            </linearGradient>
+            <linearGradient id="studyBrass" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6e5022" />
+              <stop offset="46%" stop-color="#e8be6c" />
+              <stop offset="100%" stop-color="#5c4019" />
+            </linearGradient>
+            <radialGradient id="studyLedGlow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#fffbe6" />
+              <stop offset="42%" stop-color="#ffd966" />
+              <stop offset="82%" stop-color="#f2a930" />
+              <stop offset="100%" stop-color="#c97d18" />
+            </radialGradient>
+            <filter id="studySoftBlur" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="12" />
+            </filter>
+          </defs>
+          <!-- Overhead warm glow halo -->
+          <ellipse cx="96" cy="128" rx="68" ry="30" fill="rgba(255,214,102,0.52)" filter="url(#studySoftBlur)" />
+          <!-- Sleek articulated metal arm -->
+          <path d="M 192 -10 L 146 38 L 116 74" fill="none" stroke="url(#studyMatte)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="146" cy="38" r="7" fill="url(#studyBrass)" />
+          <!-- Conical modern dome shade -->
+          <g transform="rotate(-16 102 96)">
+            <path d="M 88 54 C 110 52, 128 60, 148 112 L 48 116 C 64 62, 74 55, 88 54 Z" fill="url(#studyMatte)" stroke="rgba(255,232,175,0.16)" stroke-width="1" />
+            <ellipse cx="98" cy="114" rx="50" ry="11" fill="url(#studyLedGlow)" stroke="url(#studyBrass)" stroke-width="2" />
+            <ellipse cx="98" cy="54" rx="14" ry="4" fill="url(#studyBrass)" />
+          </g>
+        </svg>
+      </div>
+      <div class="study-vignette"></div>
+    </div>
+
+    <!-- Mode 3: Cozy Crackling Firewood Hearth -->
+    <div class="firewood-scene">
+      <div class="fire-ambient-glow"></div>
+      <div class="fire-light-pool"></div>
+
+      <div class="firewood-fixture">
+        <div class="fire-halo"></div>
+        <svg class="firewood-svg" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="emberBedGlow" cx="50%" cy="62%" r="55%">
+              <stop offset="0%" stop-color="#ffdd7a" stop-opacity="0.95" />
+              <stop offset="32%" stop-color="#ff6b1a" stop-opacity="0.72" />
+              <stop offset="68%" stop-color="#a82406" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#220802" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="logBark" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#5c3820" />
+              <stop offset="50%" stop-color="#351d0e" />
+              <stop offset="100%" stop-color="#190b04" />
+            </linearGradient>
+            <linearGradient id="fireOuter" x1="50%" y1="100%" x2="50%" y2="0%">
+              <stop offset="0%" stop-color="#c4270a" />
+              <stop offset="36%" stop-color="#ff6b14" />
+              <stop offset="76%" stop-color="#ffc13d" />
+              <stop offset="100%" stop-color="#fff4b8" />
+            </linearGradient>
+            <linearGradient id="fireInner" x1="50%" y1="100%" x2="50%" y2="0%">
+              <stop offset="0%" stop-color="#ff8c1a" />
+              <stop offset="48%" stop-color="#ffe17d" />
+              <stop offset="100%" stop-color="#fffdf0" />
+            </linearGradient>
+            <filter id="hearthBlur" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="10" />
+            </filter>
+          </defs>
+
+          <!-- Warm glowing hearth floor & ember bed -->
+          <ellipse cx="120" cy="178" rx="92" ry="30" fill="rgba(0,0,0,0.72)" />
+          <ellipse class="fire-ember-pulse" cx="120" cy="170" rx="84" ry="26" fill="url(#emberBedGlow)" filter="url(#hearthBlur)" />
+
+          <!-- Stacked crossed oak firewood logs -->
+          <g transform="rotate(-14 120 156)">
+            <rect x="40" y="144" width="160" height="28" rx="12" fill="url(#logBark)" stroke="#6c3f20" stroke-width="1" />
+            <ellipse cx="46" cy="158" rx="7" ry="13" fill="#6b4225" stroke="#2d160a" stroke-width="1.2" />
+            <ellipse cx="194" cy="158" rx="7" ry="13" fill="#462614" />
+          </g>
+          <g transform="rotate(15 120 160)">
+            <rect x="44" y="146" width="152" height="26" rx="11" fill="url(#logBark)" stroke="#803d14" stroke-width="1" />
+            <ellipse cx="190" cy="159" rx="7" ry="12" fill="#704524" stroke="#2c1509" stroke-width="1.2" />
+            <ellipse cx="50" cy="159" rx="7" ry="12" fill="#462511" />
+          </g>
+          <!-- Glowing orange cracks on logs -->
+          <path d="M 82 152 L 106 160 M 126 162 L 154 150 M 96 170 L 138 166"
+                stroke="#ff962e" stroke-width="2.2" stroke-linecap="round" opacity="0.82" />
+
+          <!-- Multi-tongue flickering hearth flames -->
+          <g class="fire-tongue fire-tongue-left">
+            <path d="M 96 160 C 66 146, 68 112, 88 86 C 92 104, 108 118, 106 148 Z" fill="url(#fireOuter)" opacity="0.92" />
+          </g>
+          <g class="fire-tongue fire-tongue-right">
+            <path d="M 146 160 C 176 146, 174 114, 152 88 C 146 106, 134 120, 136 148 Z" fill="url(#fireOuter)" opacity="0.9" />
+          </g>
+          <g class="fire-tongue fire-tongue-center">
+            <path d="M 120 166 C 84 152, 86 102, 114 48 C 122 68, 132 76, 138 100 C 154 122, 150 152, 120 166 Z" fill="url(#fireOuter)" />
+            <path d="M 120 162 C 98 148, 102 114, 118 82 C 128 102, 140 128, 120 162 Z" fill="url(#fireInner)" />
+          </g>
+        </svg>
+
+        <!-- Lazy rising ember sparks -->
+        <div class="fire-embers">
+          <span class="ember e1"></span>
+          <span class="ember e2"></span>
+          <span class="ember e3"></span>
+          <span class="ember e4"></span>
+          <span class="ember e5"></span>
+          <span class="ember e6"></span>
+        </div>
+      </div>
+
+      <div class="fire-vignette"></div>
+    </div>
+  </div>
+
+  <!-- Scrollable Wooden Category Racks View (Landing Page) -->
+  <section id="racks-view" class="view active" aria-label="Category Bookcase Racks">
+    <div class="racks-room-veil" aria-hidden="true"></div>
+
+    <header class="racks-topbar">
+      <div class="lib-top-group">
+        <button id="btn-racks-add" class="lib-icon-btn lib-add-btn" title="Add Category Rack, Floor, or Book">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="racks-search-wrap">
+          <div class="racks-search-input-box">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg>
+            <input id="racks-global-search" type="search" placeholder="Search all books…" aria-label="Search all books across all racks" autocomplete="off" />
+          </div>
+          <div id="racks-search-results" class="racks-search-results hidden" role="listbox" aria-label="Search Results"></div>
+        </div>
+      </div>
+
+      <div class="racks-title-strip">
+        <span class="racks-crumb">Library</span>
+        <div id="racks-cat-titles" class="racks-cat-carousel-titles"></div>
+      </div>
+
+      <div class="lib-top-group">
+        <div class="lib-amb-dropdown-wrap">
+          <button id="btn-racks-ambience" class="lib-icon-btn lib-amb-toggle" aria-haspopup="menu" aria-expanded="false" title="Choose Background Lighting Mode (Press L to cycle)">
+            <span class="lib-amb-glyph">&#128367;</span>
+            <span id="racks-amb-label" class="lib-amb-label">Candle</span>
+            <svg class="lib-amb-chevron" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg>
+          </button>
+          <div id="racks-ambience-dropdown" class="lib-amb-dropdown hidden" role="menu" aria-label="Lighting Mode">
+            <button class="lib-amb-option active" data-ambience="lamp" role="menuitem">
+              <span class="lib-amb-swatch lamp-preview"></span>
+              <span class="lib-amb-option-text">
+                <strong>Candle Lamp</strong>
+                <small>Glass hurricane glow</small>
+              </span>
+            </button>
+            <button class="lib-amb-option" data-ambience="study" role="menuitem">
+              <span class="lib-amb-swatch study-preview"></span>
+              <span class="lib-amb-option-text">
+                <strong>Modern Study Lamp</strong>
+                <small>Steady yellow desk light</small>
+              </span>
+            </button>
+            <button class="lib-amb-option" data-ambience="fire" role="menuitem">
+              <span class="lib-amb-swatch fire-preview"></span>
+              <span class="lib-amb-option-text">
+                <strong>Firewood</strong>
+                <small>Crackling hearth embers</small>
+              </span>
+            </button>
+            <button class="lib-amb-option" data-ambience="sunlight" role="menuitem">
+              <span class="lib-amb-swatch sun-preview"></span>
+              <span class="lib-amb-option-text">
+                <strong>11 AM Sunlight</strong>
+                <small>Window panes &amp; rays</small>
+              </span>
+            </button>
+          </div>
+        </div>
+        <button id="btn-open-control-centre-racks" class="lib-icon-btn" title="Control Centre &amp; Settings (Ctrl+,)" aria-label="Control Centre and Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <button id="racks-prev" class="racks-arrow prev" aria-label="Previous Category Rack">&#8249;</button>
+    <button id="racks-next" class="racks-arrow next" aria-label="Next Category Rack">&#8250;</button>
+
+    <div id="racks-scroll-host" class="racks-carousel-stage" aria-label="Scrollable Category Bookcases"></div>
+
+    <footer class="racks-footer">
+      <div id="racks-dots" class="racks-dots"></div>
+    </footer>
+
+    <!-- Add Category / Floor / Book Modal -->
+    <div id="rack-add-modal" class="rack-modal-overlay" role="dialog" aria-label="Add to Category Racks">
+      <div class="rack-modal-card">
+        <div class="rack-modal-head">
+          <h3>Organize Your Racks</h3>
+          <button id="btn-close-rack-modal" class="close-btn" title="Close">&times;</button>
+        </div>
+        <div class="rack-modal-body">
+          <div class="rack-modal-tabs">
+            <button type="button" class="rack-modal-tab active" data-tab="floor">New Floor</button>
+            <button type="button" class="rack-modal-tab" data-tab="book">New Book</button>
+            <button type="button" class="rack-modal-tab" data-tab="cat">New Rack</button>
+          </div>
+
+          <form id="rm-pane-floor" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="rack-field">
+              <label>Category Bookcase</label>
+              <select id="rm-floor-cat"></select>
+            </div>
+            <div class="rack-field">
+              <label>Floor / Shelf Name</label>
+              <input id="rm-floor-name" type="text" placeholder="e.g., Naval Warfare" required />
+            </div>
+            <div class="rack-btn-row">
+              <button type="submit" class="rack-btn-primary">Add Floor</button>
+            </div>
+          </form>
+
+          <form id="rm-pane-book" style="display:none;flex-direction:column;gap:11px;">
+            <div class="rack-field">
+              <label>Optional PDF or EPUB File</label>
+              <input id="rm-book-file" type="file" accept=".pdf,.epub,application/pdf,application/epub+zip" />
+              <small id="rm-book-detect-status" style="font-size:11.5px;color:#e5c586;display:none;margin-top:3px;"></small>
+            </div>
+            <div class="rack-field">
+              <label>Optional Original Cover Image (JPG / PNG / WebP)</label>
+              <input id="rm-book-cover-img" type="file" accept="image/*" />
+            </div>
+            <div class="rack-field">
+              <label>Title</label>
+              <input id="rm-book-title" type="text" placeholder="e.g., Marathon 490 BC" required />
+            </div>
+            <div class="rack-field">
+              <label>Subtitle</label>
+              <input id="rm-book-sub" type="text" placeholder="Optional subtitle" />
+            </div>
+            <div class="rack-field">
+              <label>Author</label>
+              <input id="rm-book-author" type="text" placeholder="Author name" />
+            </div>
+            <div class="rack-field">
+              <label>Bundle / Slipcase Set (Optional)</label>
+              <input id="rm-book-bundle" type="text" placeholder="e.g., Chinese Modern History (groups matching books into one box)" />
+            </div>
+            <div class="rack-field">
+              <label>Category Bookcase</label>
+              <select id="rm-book-cat"></select>
+            </div>
+            <div class="rack-field">
+              <label>Floor / Shelf</label>
+              <select id="rm-book-floor"></select>
+            </div>
+            <div class="rack-field">
+              <label>Vintage Binding Color</label>
+              <select id="rm-book-cover">
+                <option value="cover-burgundy">Burgundy Leather</option>
+                <option value="cover-forest">Forest Cloth</option>
+                <option value="cover-navy">Navy Linen</option>
+                <option value="cover-taupe">Warm Taupe</option>
+                <option value="cover-ochre">Aged Ochre</option>
+                <option value="cover-auburn">Auburn Buckram</option>
+              </select>
+            </div>
+            <div class="rack-field">
+              <label>Opening Excerpt / Notes</label>
+              <textarea id="rm-book-excerpt" rows="2" placeholder="Optional opening quote or summary…"></textarea>
+            </div>
+            <div class="rack-btn-row">
+              <button type="submit" class="rack-btn-primary">Shelve Book</button>
+            </div>
+          </form>
+
+          <form id="rm-pane-cat" style="display:none;flex-direction:column;gap:12px;">
+            <div class="rack-field">
+              <label>Category Bookcase Name</label>
+              <input id="rm-cat-name" type="text" placeholder="e.g., Philosophy" required />
+            </div>
+            <div class="rack-field">
+              <label>Description</label>
+              <textarea id="rm-cat-desc" rows="2" placeholder="What belongs in this rack?"></textarea>
+            </div>
+            <div class="rack-btn-row">
+              <button type="submit" class="rack-btn-primary">Create Category Rack</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Screen Library Control Centre View (NOT a popup!) -->
+  <section id="settings-view" class="view" aria-label="Library Control Centre"></section>
+
+  <!-- Vintage Library Landing Page (EXACT web-app 3D Conveyor-Belt Shelf for the clicked Floor!) -->
+  <section id="library-view" class="view">
+    <!-- Minimal Whisper-Quiet Top Chrome -->
+    <header class="library-topbar">
+      <div class="lib-top-group">
+        <button id="btn-back-to-racks" class="lib-back-racks-btn" title="Return to Category Bookcase Racks">&#8592; Racks</button>
+        <button id="btn-lib-shelf-focus" class="lib-icon-btn" title="Library Index &amp; Search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+        <button id="btn-lib-search" class="lib-icon-btn" title="Search Your Library">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg>
+        </button>
+        <button id="btn-lib-sort" class="lib-icon-btn" title="Sort Books (Recent / Title)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M5 8l3-3 3 3M16 19V5M13 16l3 3 3-3"/></svg>
+        </button>
+      </div>
+
+      <div id="lib-search-wrap" class="lib-search-wrap hidden">
+        <input id="lib-search-input" type="text" placeholder="Filter books on desk..." aria-label="Filter books" />
+      </div>
+
+      <div class="lib-top-group">
+        <div class="lib-amb-dropdown-wrap">
+          <button id="btn-lib-ambience" class="lib-icon-btn lib-amb-toggle" aria-haspopup="menu" aria-expanded="false" title="Choose Background Lighting Mode (Press L to cycle)">
+            <span class="lib-amb-glyph">&#128367;</span>
+            <span id="lib-amb-label" class="lib-amb-label">Candle</span>
+            <svg class="lib-amb-chevron" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg>
+          </button>
+          <div id="lib-ambience-dropdown" class="lib-amb-dropdown hidden" role="menu" aria-label="Lighting Mode">
+            <button class="lib-amb-option active" data-ambience="lamp" role="menuitem">
+              <span class="lib-amb-swatch lamp-preview"></span>
+              <span class="lib-amb-option-text">
+                <strong>Candle Lamp</strong>
+                <small>Glass hurricane glow</small>
+              </span>
+            </button>
+            <button class="lib-amb-option" data-ambience="study" role="menuitem">
+              <span class="lib-amb-swatch study-preview"></span>
+              <span class="lib-amb-option-text">
+                <strong>Modern Study Lamp</strong>
+                <small>Steady yellow desk light</small>
+              </span>
+            </button>
+            <button class="lib-amb-option" data-ambience="fire" role="menuitem">
+              <span class="lib-amb-swatch fire-preview"></span>
+              <span class="lib-amb-option-text">
+                <strong>Firewood</strong>
+                <small>Crackling hearth embers</small>
+              </span>
+            </button>
+            <button class="lib-amb-option" data-ambience="sunlight" role="menuitem">
+              <span class="lib-amb-swatch sun-preview"></span>
+              <span class="lib-amb-option-text">
+                <strong>11 AM Sunlight</strong>
+                <small>Window panes &amp; rays</small>
+              </span>
+            </button>
+          </div>
+        </div>
+        <button id="btn-open-pdf-lib" class="lib-icon-btn lib-add-btn" title="Open / Upload PDF or EPUB to Desk">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button id="btn-open-control-centre-lib" class="lib-icon-btn" title="Control Centre &amp; Settings (Ctrl+,)" aria-label="Control Centre and Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="library-scroll" class="library-main">
+      <!-- Symmetrical Candlelit Library Hero Stage -->
+      <div id="drop-zone" class="hero-library-zone">
+        <header id="hero-book-header" class="hero-book-header">
+          <div id="lib-floor-crumb" class="lib-floor-crumb hidden"></div>
+          <h1 id="hero-book-title" class="hero-display-title">Folio Desk</h1>
+          <div id="hero-book-author-row" class="hero-book-author-row is-empty">
+            <span class="hero-author-rule hero-author-rule-left" aria-hidden="true"></span>
+            <p id="hero-book-author" class="hero-display-author"></p>
+            <span class="hero-author-rule hero-author-rule-right" aria-hidden="true"></span>
+          </div>
+        </header>
+
+        <div class="hero-table-stage">
+          <!-- LEFT: Lamp beside the rack (Oil Hurricane Lamp for Candle mode; Modern Yellow Study Lamp for Study mode; hidden in Sunlight & Firewood) -->
+          <div class="hero-lamp-wrap" aria-hidden="true">
+            <div class="hero-study-wrap">
+              <div class="hero-study-glow"></div>
+              <svg class="hero-study-lamp-svg" viewBox="0 0 210 380" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="hsMatte" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#17171a" />
+                    <stop offset="42%" stop-color="#35363c" />
+                    <stop offset="76%" stop-color="#202126" />
+                    <stop offset="100%" stop-color="#0f0f11" />
+                  </linearGradient>
+                  <linearGradient id="hsBrass" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#6b4d20" />
+                    <stop offset="48%" stop-color="#ecc474" />
+                    <stop offset="100%" stop-color="#583c17" />
+                  </linearGradient>
+                  <radialGradient id="hsLed" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#fffce8" />
+                    <stop offset="48%" stop-color="#ffda68" />
+                    <stop offset="100%" stop-color="#f0a82e" />
+                  </radialGradient>
+                  <linearGradient id="hsCone" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#ffe180" stop-opacity="0.46" />
+                    <stop offset="65%" stop-color="#ffbe4a" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#ffae34" stop-opacity="0" />
+                  </linearGradient>
+                  <filter id="hsBlur" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="8" />
+                  </filter>
+                </defs>
+                <!-- Soft desk light cone -->
+                <polygon points="94,132 178,144 206,364 16,364" fill="url(#hsCone)" filter="url(#hsBlur)" />
+                <!-- Weighted matte circular base -->
+                <ellipse cx="78" cy="364" rx="58" ry="10" fill="rgba(0,0,0,0.72)" />
+                <ellipse cx="78" cy="356" rx="52" ry="9" fill="url(#hsMatte)" stroke="rgba(255,228,168,0.16)" stroke-width="1" />
+                <ellipse cx="78" cy="353" rx="18" ry="4" fill="url(#hsBrass)" />
+                <!-- Articulated arm -->
+                <path d="M 78 352 L 50 206 L 116 92" fill="none" stroke="url(#hsMatte)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="50" cy="206" r="8" fill="url(#hsBrass)" />
+                <circle cx="116" cy="92" r="6.5" fill="url(#hsBrass)" />
+                <!-- Angled modern dome shade -->
+                <g transform="rotate(14 134 114)">
+                  <path d="M 118 82 C 138 80, 158 88, 178 138 L 78 140 C 96 88, 104 83, 118 82 Z" fill="url(#hsMatte)" stroke="rgba(255,232,175,0.18)" stroke-width="1" />
+                  <ellipse cx="128" cy="139" rx="50" ry="9.5" fill="url(#hsLed)" stroke="url(#hsBrass)" stroke-width="1.8" />
+                </g>
+              </svg>
+              <div class="hero-brass-reflection study-reflection"></div>
+            </div>
+            <div class="hero-oil-glow"></div>
+            <svg class="hero-oil-lamp-svg" viewBox="0 0 200 390" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="oilBrassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#35220e" />
+                  <stop offset="22%" stop-color="#a87a3d" />
+                  <stop offset="44%" stop-color="#f2cd86" />
+                  <stop offset="68%" stop-color="#8b6028" />
+                  <stop offset="100%" stop-color="#221508" />
+                </linearGradient>
+                <radialGradient id="oilBaseDish" cx="46%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#dfb267" />
+                  <stop offset="48%" stop-color="#7c5422" />
+                  <stop offset="100%" stop-color="#1d1206" />
+                </radialGradient>
+                <linearGradient id="oilLiquid" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#d48c32" stop-opacity="0.82" />
+                  <stop offset="45%" stop-color="#8e5114" stop-opacity="0.88" />
+                  <stop offset="100%" stop-color="#3a1e06" stop-opacity="0.94" />
+                </linearGradient>
+                <linearGradient id="chimneyGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffdca0" stop-opacity="0.22" />
+                  <stop offset="18%" stop-color="#fff4da" stop-opacity="0.14" />
+                  <stop offset="45%" stop-color="#1c1108" stop-opacity="0.04" />
+                  <stop offset="82%" stop-color="#ffe0a8" stop-opacity="0.15" />
+                  <stop offset="100%" stop-color="#ffca74" stop-opacity="0.26" />
+                </linearGradient>
+                <linearGradient id="chimneySoot" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#0f0904" stop-opacity="0.52" />
+                  <stop offset="22%" stop-color="#221408" stop-opacity="0.18" />
+                  <stop offset="55%" stop-color="#ffd17c" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#ffb84d" stop-opacity="0.16" />
+                </linearGradient>
+                <radialGradient id="oilFlameHalo" cx="50%" cy="55%" r="50%">
+                  <stop offset="0%" stop-color="#fff6d0" stop-opacity="0.95" />
+                  <stop offset="30%" stop-color="#ffbe4a" stop-opacity="0.56" />
+                  <stop offset="68%" stop-color="#ff8014" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#ff6600" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="oilFlameOuter" x1="50%" y1="100%" x2="50%" y2="0%">
+                  <stop offset="0%" stop-color="#e35b0a" />
+                  <stop offset="38%" stop-color="#ff9e24" />
+                  <stop offset="78%" stop-color="#ffe38a" />
+                  <stop offset="100%" stop-color="#fffbe0" />
+                </linearGradient>
+                <filter id="oilSoftBlur" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="7" />
+                </filter>
+              </defs>
+
+              <!-- Table contact shadow -->
+              <ellipse cx="100" cy="368" rx="74" ry="12" fill="rgba(0,0,0,0.68)" />
+
+              <!-- Stepped brass pedestal base -->
+              <ellipse cx="100" cy="360" rx="68" ry="11" fill="url(#oilBrassBody)" />
+              <path d="M 38 358 C 46 340, 72 328, 76 312 L 124 312 C 128 328, 154 340, 162 358 Z" fill="url(#oilBrassBody)" />
+              <ellipse cx="100" cy="348" rx="54" ry="8" fill="none" stroke="rgba(255,226,164,0.28)" stroke-width="1" />
+              <ellipse cx="100" cy="312" rx="28" ry="6" fill="url(#oilBaseDish)" />
+
+              <!-- Curved glass oil font / reservoir -->
+              <path d="M 60 242 C 34 256, 32 296, 66 310 Q 100 318, 134 310 C 168 296, 166 256, 140 242 Z"
+                    fill="url(#chimneyGlass)" stroke="rgba(255,228,176,0.34)" stroke-width="1.3" />
+              <!-- Warm amber lamp oil fill -->
+              <path d="M 48 274 C 44 294, 62 308, 100 312 C 138 308, 156 294, 152 274 Z" fill="url(#oilLiquid)" />
+              <ellipse cx="100" cy="274" rx="52" ry="7.5" fill="rgba(255,198,96,0.32)" stroke="rgba(255,220,148,0.38)" stroke-width="0.9" />
+              <!-- Cotton wick submerged inside reservoir -->
+              <path d="M 101 236 C 101 258, 96 276, 98 296" fill="none" stroke="#c8b38c" stroke-width="5.2" stroke-linecap="round" opacity="0.62" />
+              <!-- Reservoir glass reflection streaks -->
+              <path d="M 60 252 C 47 266, 48 286, 60 299" fill="none" stroke="rgba(255,245,218,0.38)" stroke-width="3" stroke-linecap="round" />
+              <path d="M 140 254 C 151 268, 150 284, 139 298" fill="none" stroke="rgba(255,216,138,0.28)" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- Threaded brass burner collar + wick thumbwheel -->
+              <rect x="70" y="222" width="60" height="22" rx="4" fill="url(#oilBrassBody)" />
+              <ellipse cx="100" cy="222" rx="30" ry="6" fill="url(#oilBaseDish)" />
+              <line x1="69" y1="229" x2="131" y2="229" stroke="rgba(30,16,6,0.45)" stroke-width="1.4" />
+              <line x1="69" y1="234" x2="131" y2="234" stroke="rgba(30,16,6,0.45)" stroke-width="1.4" />
+              <!-- Wick adjuster knob -->
+              <line x1="53" y1="215" x2="72" y2="215" stroke="url(#oilBrassBody)" stroke-width="3.5" />
+              <ellipse cx="52" cy="215" rx="4" ry="7" fill="url(#oilBrassBody)" stroke="rgba(255,228,168,0.35)" stroke-width="0.8" />
+
+              <!-- Brass chimney gallery + prongs -->
+              <path d="M 64 220 C 64 206, 136 206, 136 220 Z" fill="url(#oilBrassBody)" />
+              <path d="M 70 212 L 66 196 M 82 208 L 80 192 M 118 208 L 120 192 M 130 212 L 134 196"
+                    stroke="#cfa056" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+
+              <!-- Inner warm halo inside hurricane glass chimney -->
+              <circle class="svg-inner-glow" cx="100" cy="182" r="46" fill="url(#oilFlameHalo)" filter="url(#oilSoftBlur)" />
+
+              <!-- Flickering oil-lamp flame -->
+              <g class="candle-flame-group">
+                <path d="M 100 202 C 86 195, 89 175, 99 156 C 100 153, 102 155, 103 158 C 112 176, 114 195, 100 202 Z"
+                      fill="url(#oilFlameOuter)" />
+                <path d="M 100 199 C 92 194, 94 181, 100 168 C 105 178, 108 193, 100 199 Z" fill="#fffdf2" />
+              </g>
+
+              <!-- Tall pinched Hurricane Glass Chimney -->
+              <path d="M 74 28 C 74 68, 70 100, 56 140 C 44 174, 52 202, 74 212 L 126 212 C 148 202, 156 174, 144 140 C 130 100, 126 68, 126 28 Z"
+                    fill="url(#chimneyGlass)" stroke="rgba(255,232,184,0.34)" stroke-width="1.35" />
+              <path d="M 74 28 C 74 68, 70 100, 56 140 C 44 174, 52 202, 74 212 L 126 212 C 148 202, 156 174, 144 140 C 130 100, 126 68, 126 28 Z"
+                    fill="url(#chimneySoot)" />
+              <ellipse cx="100" cy="28" rx="26" ry="5.5" fill="rgba(255,228,176,0.06)" stroke="rgba(255,236,192,0.40)" stroke-width="1.3" />
+              <!-- Chimney specular glass highlights -->
+              <path d="M 80 42 C 79 86, 72 120, 62 152 C 58 172, 62 192, 74 202"
+                    fill="none" stroke="rgba(255,246,220,0.34)" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M 122 44 C 122 86, 129 118, 138 150 C 142 170, 138 190, 128 200"
+                    fill="none" stroke="rgba(255,216,142,0.24)" stroke-width="2.0" stroke-linecap="round" />
+            </svg>
+            <div class="hero-brass-reflection oil-reflection"></div>
+          </div>
+
+          <!-- CENTER-RIGHT: Horizontal Vintage Library Rack (Last opened book shows front cover; others stand vertically showing spine title) -->
+          <div id="library-rack-viewport" class="library-rack-viewport">
+            <div id="book-shelf" class="library-rack"></div>
+          </div>
+        </div>
+
+        <p id="rack-hint" class="hero-table-hint">Click a spine to preview its cover &middot; click the front cover to open &middot; drop any PDF or EPUB onto the desk</p>
+      </div>
+    </main>
+
+    <!-- Slide-out Left Library Index & Search Panel -->
+    <aside id="lib-index-panel" class="lib-index-panel hidden" aria-label="Library Index">
+      <div class="lib-panel-header">
+        <div>
+          <h2>Library Index</h2>
+          <small id="lib-panel-count">0 volumes</small>
+        </div>
+        <button id="btn-close-lib-panel" class="close-btn" title="Close Index">&times;</button>
+      </div>
+      <div class="lib-panel-search">
+        <input id="lib-panel-search-input" type="text" placeholder="Type to search books..." aria-label="Search books by title" autocomplete="off" />
+      </div>
+      <div id="lib-panel-list" class="lib-panel-list"></div>
+    </aside>
+  </section>
+
+  <!-- Reader View -->
+  <section id="reader-view" class="view">
+    <!-- Top Floating Bar -->
+    <header class="top-bar">
+      <div class="top-group">
+        <button id="btn-back-library" class="icon-btn" title="Back to Desk Library">&#8592;</button>
+        <button id="btn-toggle-toc" class="icon-btn" title="Contents & Bookmarks">&#9776;</button>
+        <button id="btn-toggle-search" class="icon-btn" title="Search in Book (Ctrl+F)">&#128269;</button>
+      </div>
+
+      <div id="book-title-pill" class="title-pill" title="Book Title">Untitled Book</div>
+
+      <div class="top-group">
+        <button id="btn-bookmark" class="icon-btn" title="Bookmark Current Page (B)">&#128278;</button>
+        <button id="btn-spread-toggle" class="icon-btn" title="Toggle Single / Two-Page Spread">&#128214;</button>
+        <div class="zoom-pill" title="Zoom (100% = seated table angle, 101%+ = flat straight view). Use Ctrl+Wheel or type %">
+          <button id="btn-zoom-out" class="mini-btn" title="Zoom Out">&minus;</button>
+          <div class="zoom-value-wrap">
+            <input id="zoom-input" class="zoom-input" type="number" min="60" max="220" step="1" value="100" aria-label="Zoom Percentage" />
+            <span class="zoom-pct">%</span>
+          </div>
+          <button id="btn-zoom-in" class="mini-btn" title="Zoom In">+</button>
+        </div>
+        <button id="btn-appearance-popover" class="icon-btn font-btn" title="Page Paper & Font Options">Aa</button>
+        <button id="btn-ambience-popover" class="icon-btn" title="Ambience & Candlelight (L)">&#128367;</button>
+      </div>
+    </header>
+
+    <!-- Page Paper & Font Popover -->
+    <aside id="appearance-popover" class="popover hidden">
+      <h3>Page Paper</h3>
+      <div class="paper-cards" role="group" aria-label="Page Paper Style">
+        <button class="paper-card" data-paper="original">
+          <span class="paper-swatch original-swatch"></span>
+          <span>
+            <strong>Original</strong>
+            <small>Crisp native PDF</small>
+          </span>
+        </button>
+        <button class="paper-card active" data-paper="wove">
+          <span class="paper-swatch wove-swatch"></span>
+          <span>
+            <strong>Book Wove</strong>
+            <small>Smooth classic book stock</small>
+          </span>
+        </button>
+        <button class="paper-card" data-paper="antique">
+          <span class="paper-swatch antique-swatch"></span>
+          <span>
+            <strong>Antique</strong>
+            <small>Warm vintage matte paper</small>
+          </span>
+        </button>
+        <button class="paper-card" data-paper="laid">
+          <span class="paper-swatch laid-swatch"></span>
+          <span>
+            <strong>Laid</strong>
+            <small>Fine woven chain texture</small>
+          </span>
+        </button>
+        <button class="paper-card" data-paper="bible">
+          <span class="paper-swatch bible-swatch"></span>
+          <span>
+            <strong>Bible</strong>
+            <small>Thin airy ivory India paper</small>
+          </span>
+        </button>
+        <button class="paper-card" data-paper="newsprint">
+          <span class="paper-swatch newsprint-swatch"></span>
+          <span>
+            <strong>Newsprint</strong>
+            <small>Muted fibrous matte tone</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="popover-divider"></div>
+
+      <h3>Book Font</h3>
+      <select id="font-select" class="styled-select" aria-label="Choose Font">
+        <option value="original">Original PDF Font</option>
+        <option value="caslon">Old-Style (Caslon / Palatino)</option>
+        <option value="baskerville">Baskerville (1750s London)</option>
+        <option value="garamond">Garamond Classic</option>
+        <option value="georgia">Georgia Serif</option>
+        <option value="letterpress">Letterpress (Courier)</option>
+        <option value="sans">Modern Sans</option>
+      </select>
+
+      <label id="font-size-row" class="slider-row hidden">
+        <span class="slider-header">
+          <span>Text Size</span>
+          <strong id="font-size-label">100%</strong>
+        </span>
+        <input id="font-size-slider" type="range" min="80" max="135" step="5" value="100" />
+      </label>
+
+      <p id="font-note" class="popover-note hidden">
+        Reflows selectable PDF text using your chosen typeface. Highlights remain safely saved for Original view.
+      </p>
+    </aside>
+
+    <!-- Ambience Popover -->
+    <aside id="ambience-popover" class="popover hidden">
+      <h3>Desk Ambience</h3>
+      <div class="ambience-cards">
+        <button class="amb-card active" data-ambience="lamp">
+          <span class="amb-preview lamp-preview"></span>
+          <span>
+            <strong>Candle Lamp</strong>
+            <small>1700s glass hurricane glow</small>
+          </span>
+        </button>
+        <button class="amb-card" data-ambience="study">
+          <span class="amb-preview study-preview"></span>
+          <span>
+            <strong>Modern Study Lamp</strong>
+            <small>Steady yellow desk light</small>
+          </span>
+        </button>
+        <button class="amb-card" data-ambience="fire">
+          <span class="amb-preview fire-preview"></span>
+          <span>
+            <strong>Firewood</strong>
+            <small>Crackling hearth embers</small>
+          </span>
+        </button>
+        <button class="amb-card" data-ambience="sunlight">
+          <span class="amb-preview sun-preview"></span>
+          <span>
+            <strong>11 AM Sunlight</strong>
+            <small>Window panes &amp; rays</small>
+          </span>
+        </button>
+      </div>
+      <label class="slider-row">
+        <span>Light Intensity</span>
+        <input id="light-intensity-slider" type="range" min="40" max="125" value="85" />
+      </label>
+
+      <div class="popover-divider"></div>
+
+      <h3>Table Surface</h3>
+      <div class="table-cards" role="group" aria-label="Table Background">
+        <button class="table-card active" data-table="walnut">
+          <span class="table-swatch walnut-swatch"></span>
+          <span>Dark Walnut</span>
+        </button>
+        <button class="table-card" data-table="mahogany">
+          <span class="table-swatch mahogany-swatch"></span>
+          <span>Mahogany</span>
+        </button>
+        <button class="table-card" data-table="baize">
+          <span class="table-swatch baize-swatch"></span>
+          <span>Green Baize</span>
+        </button>
+        <button class="table-card" data-table="oak">
+          <span class="table-swatch oak-swatch"></span>
+          <span>Honey Oak</span>
+        </button>
+        <button class="table-card" data-table="slate">
+          <span class="table-swatch slate-swatch"></span>
+          <span>Slate Stone</span>
+        </button>
+        <button class="table-card" data-table="leather">
+          <span class="table-swatch leather-swatch"></span>
+          <span>Oxblood Leather</span>
+        </button>
+      </div>
+
+      <div class="popover-divider"></div>
+
+      <h3>Sound</h3>
+      <label class="toggle-row" for="page-sound-toggle">
+        <span>Page Turn Sound</span>
+        <input id="page-sound-toggle" type="checkbox" checked />
+      </label>
+      <label id="page-sound-volume-row" class="slider-row">
+        <span class="slider-header">
+          <span>Volume</span>
+          <strong id="page-sound-volume-label">65%</strong>
+        </span>
+        <input id="page-sound-volume-slider" type="range" min="10" max="100" step="5" value="65" />
+      </label>
+    </aside>
+
+    <!-- Slide-out Sidebar (TOC / Bookmarks / Search) -->
+    <aside id="sidebar" class="sidebar hidden">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="toc">Contents</button>
+        <button class="tab-btn" data-tab="bookmarks">Bookmarks</button>
+        <button class="tab-btn" data-tab="search">Search</button>
+        <button id="btn-close-sidebar" class="close-btn" title="Close">&times;</button>
+      </div>
+      <div id="tab-toc" class="tab-panel active">
+        <div id="toc-list" class="panel-list"></div>
+      </div>
+      <div id="tab-bookmarks" class="tab-panel">
+        <div id="bookmarks-list" class="panel-list"></div>
+      </div>
+      <div id="tab-search" class="tab-panel">
+        <div class="search-box">
+          <input id="search-input" type="text" placeholder="Search text in PDF..." />
+          <button id="btn-run-search">Go</button>
+        </div>
+        <div id="search-status" class="search-status"></div>
+        <div id="search-results" class="panel-list"></div>
+      </div>
+    </aside>
+
+    <!-- Open Book Stage -->
+    <main id="book-stage" class="book-stage">
+      <div id="book-perspective-wrapper" class="book-perspective-wrapper">
+        <div id="book-shell" class="book-shell">
+          <div id="left-stack" class="page-stack left-stack"></div>
+
+          <div id="book-spread" class="book-spread">
+            <!-- Left Page -->
+            <div id="page-slot-left" class="page-slot left-page">
+              <div class="paper-surface">
+                <canvas id="canvas-left" class="pdf-canvas"></canvas>
+                <div id="typeset-left" class="typeset-layer"></div>
+                <div id="annot-left" class="annotation-layer"></div>
+                <div id="text-left" class="textLayer"></div>
+                <div class="page-grain"></div>
+                <div class="page-curve-shading left-curve-shading"></div>
+                <div class="page-lighting-overlay"></div>
+                <div class="spine-shadow left-spine-shadow"></div>
+                <div class="page-drag-zone drag-left" title="Drag edge to turn back"></div>
+              </div>
+            </div>
+
+            <!-- Right Page -->
+            <div id="page-slot-right" class="page-slot right-page">
+              <div class="paper-surface">
+                <canvas id="canvas-right" class="pdf-canvas"></canvas>
+                <div id="typeset-right" class="typeset-layer"></div>
+                <div id="annot-right" class="annotation-layer"></div>
+                <div id="text-right" class="textLayer"></div>
+                <div class="page-grain"></div>
+                <div class="page-curve-shading right-curve-shading"></div>
+                <div class="page-lighting-overlay"></div>
+                <div class="spine-shadow right-spine-shadow"></div>
+                <div class="page-drag-zone drag-right" title="Drag edge to turn page"></div>
+              </div>
+            </div>
+
+            <!-- Subtle dynamic ambience sheen (minute candle/fire flicker & sunlit window kiss) -->
+            <div class="book-ambience-overlay" aria-hidden="true"></div>
+
+            <!-- Real-time Curved Folding Page-Turn Canvas -->
+            <canvas id="page-flip-canvas" class="page-flip-canvas hidden" aria-hidden="true"></canvas>
+          </div>
+
+          <div id="right-stack" class="page-stack right-stack"></div>
+
+          <!-- Realistic hardcover bottom edge with curved page blocks & woven spine headband -->
+          <div class="book-bottom-edge" aria-hidden="true">
+            <span class="edge-board-left"></span>
+            <span class="edge-pages edge-pages-left"></span>
+            <span class="edge-spine-pocket">
+              <span class="edge-headband"></span>
+            </span>
+            <span class="edge-pages edge-pages-right"></span>
+            <span class="edge-board-right"></span>
+          </div>
+        </div>
+        <div id="book-desk-shadow" class="book-desk-shadow" aria-hidden="true"></div>
+      </div>
+    </main>
+
+    <!-- Bottom Floating Dock -->
+    <footer class="bottom-dock">
+      <div class="nav-controls">
+        <button id="btn-prev" class="dock-btn" title="Previous Page (Left Arrow)">&#8249;</button>
+        <div class="page-indicator">
+          <input id="page-jump-input" type="text" value="1" aria-label="Current Page" />
+          <span id="page-total-label">/ 1</span>
+        </div>
+        <button id="btn-next" class="dock-btn" title="Next Page (Right Arrow)">&#8250;</button>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <div class="tool-controls" role="group" aria-label="Annotation Tools">
+        <button class="tool-btn active" data-tool="select" title="Select Text (1)">
+          <span class="tool-icon">&#128433;</span>
+          <span class="tool-label">Read</span>
+        </button>
+        <button class="tool-btn" data-tool="highlight-yellow" title="Yellow Highlighter (2)">
+          <span class="swatch yellow"></span>
+          <span class="tool-label">Yellow</span>
+        </button>
+        <button class="tool-btn" data-tool="highlight-pink" title="Rose Highlighter (3)">
+          <span class="swatch pink"></span>
+          <span class="tool-label">Rose</span>
+        </button>
+        <button class="tool-btn" data-tool="highlight-green" title="Sage Highlighter (4)">
+          <span class="swatch green"></span>
+          <span class="tool-label">Sage</span>
+        </button>
+        <button class="tool-btn" data-tool="underline-ink" title="Underline Text (5)">
+          <span class="tool-icon underline-icon">U</span>
+          <span class="tool-label">Underline</span>
+        </button>
+        <button class="tool-btn" data-tool="eraser" title="Eraser — Click any highlight/underline to remove (6)">
+          <span class="tool-icon">&#9003;</span>
+          <span class="tool-label">Erase</span>
+        </button>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <button id="btn-undo" class="dock-btn" title="Undo Last Annotation (Ctrl+Z)">&#8630;</button>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+  </section>
+
+  <!-- Top-level Hardcover Book-Opening Overlay (independent of library/reader view opacity) -->
+  <div id="book-open-overlay" class="book-open-overlay hidden" aria-hidden="true">
+    <div id="open-book-stage" class="open-book-stage">
+      <div id="open-book-anchor" class="open-book-anchor">
+        <div id="open-book-3d" class="open-book-3d">
+          <!-- Back board + paper block -->
+          <div class="open-back-board"></div>
+          <div class="open-page-block">
+            <canvas id="open-cover-right-canvas" class="open-cover-right-canvas"></canvas>
+            <div class="open-right-shadow"></div>
+          </div>
+          <!-- Swinging front hardcover leaf -->
+          <div class="open-front-cover">
+            <div id="open-cover-outer" class="open-cover-outer vintage-cover cover-taupe">
+              <div class="vc-spine-groove"></div>
+              <div class="vc-frame">
+                <div class="vc-title-block">
+                  <div id="open-cover-title" class="vc-title"></div>
+                  <div id="open-cover-subtitle" class="vc-subtitle">Hardcover Edition</div>
+                </div>
+                <div id="open-cover-emblem" class="vc-emblem"></div>
+                <div id="open-cover-meta" class="vc-meta"></div>
+              </div>
+              <div class="vc-linen-overlay"></div>
+              <div class="vc-sheen"></div>
+              <div class="open-loading-sheen"></div>
+            </div>
+            <div class="open-cover-inner">
+              <canvas id="open-cover-left-canvas" class="open-cover-left-canvas"></canvas>
+              <div class="open-inner-hinge-shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="page-turn-audio" src="audio/page-turn.mp3" preload="auto"></audio>
+
+  <script src="vendor/pdfjs/pdf.min.js"></script>
+  <script src="web-epub.js"></script>
+  <script src="racks-data.js"></script>
+  <script src="web-api.js"></script>
+  <script src="app.js"></script>
+  <script src="racks.js"></script>
+  <script src="control-centre.js"></script>
+</body>
+</html>

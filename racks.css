@@ -1,0 +1,1314 @@
+/* ==========================================================================
+   Folio Racks — Video-Exact Scrollable Wooden Bookcases,
+   Museum-Grade Vintage Cover Designs (Folio Society / Victorian Gilt /
+   Penguin Clothbound / Osprey Campaign), Original Cover Priority,
+   and Dual-Axis Inertial Spring Scrolling!
+   ========================================================================== */
+
+/* Hide floating reader corner desk fixtures while browsing Category Racks */
+body.view-racks .candle-vase-fixture,
+body.view-racks .study-fixture,
+body.view-racks .firewood-fixture {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Remove distracting vertical-moving shadow layers on conveyor-belt shelf & Sunlight mode */
+#library-view .hero-table-stage::after {
+  display: none !important;
+}
+#library-view .library-main {
+  overflow-y: hidden !important;
+}
+#library-view .library-rack-viewport .rb-box-shadow {
+  display: none !important;
+}
+.window-leaf-shadows,
+.sun-ray {
+  animation: none !important;
+}
+
+/* ==========================================================================
+   1. UPGRADED AUTHENTIC VINTAGE HARDCOVER DESIGNS
+      (Applies identically to Rack Lead Covers, Conveyor Belt & 3D Open Overlay!)
+      Original uploaded artwork (.has-real-cover) ALWAYS overrides cleanly!
+   ========================================================================== */
+
+/* Deeper, richer 19th-century cloth & morocco leather binding palettes */
+.cover-taupe {
+  --vc-bg: linear-gradient(155deg, #9d8e76 0%, #84755e 52%, #685b47 100%);
+  --vc-foil: #ebd094;
+  --vc-foil-soft: rgba(235, 208, 148, 0.56);
+}
+.cover-burgundy {
+  --vc-bg: linear-gradient(155deg, #7f3134 0%, #5c2023 54%, #3c1215 100%);
+  --vc-foil: #f0d79e;
+  --vc-foil-soft: rgba(240, 215, 158, 0.54);
+}
+.cover-forest {
+  --vc-bg: linear-gradient(155deg, #2d5542 0%, #1d3c2e 54%, #11261d 100%);
+  --vc-foil: #e9cf92;
+  --vc-foil-soft: rgba(233, 207, 146, 0.52);
+}
+.cover-navy {
+  --vc-bg: linear-gradient(155deg, #2b425b 0%, #1c2e43 54%, #111d2c 100%);
+  --vc-foil: #edd49b;
+  --vc-foil-soft: rgba(237, 212, 155, 0.52);
+}
+.cover-ochre {
+  --vc-bg: linear-gradient(155deg, #8b6a3c 0%, #6d4f28 54%, #4b3519 100%);
+  --vc-foil: #f7e3b6;
+  --vc-foil-soft: rgba(247, 227, 182, 0.54);
+}
+.cover-auburn {
+  --vc-bg: linear-gradient(155deg, #84442f 0%, #612e1e 54%, #401c11 100%);
+  --vc-foil: #f2d9a3;
+  --vc-foil-soft: rgba(242, 217, 163, 0.54);
+}
+
+/* Pebble-grain morocco / buckram weave sheen */
+.vintage-cover:not(.has-real-cover)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image:
+    radial-gradient(rgba(255, 236, 198, 0.28) 0.65px, transparent 0.65px),
+    radial-gradient(rgba(0, 0, 0, 0.35) 0.65px, transparent 0.65px);
+  background-size: 5px 5px;
+  background-position: 0 0, 2.5px 2.5px;
+}
+
+/* Classic double gilt border + corner filigree rule frame (Folio / Victorian) */
+.vintage-cover:not(.has-real-cover) .vc-frame {
+  position: relative;
+  z-index: 2;
+  border: 1.5px solid var(--vc-foil-soft) !important;
+  box-shadow:
+    inset 0 0 0 4px transparent,
+    inset 0 0 0 5px color-mix(in srgb, var(--vc-foil) 34%, transparent),
+    0 0 0 1px rgba(0, 0, 0, 0.36);
+}
+
+/* Subtle ornate Victorian corner dots/flourishes */
+.vintage-cover:not(.has-real-cover) .vc-frame::before,
+.vintage-cover:not(.has-real-cover) .vc-frame::after {
+  content: "✦";
+  position: absolute;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--vc-foil);
+  opacity: 0.68;
+  pointer-events: none;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+.vintage-cover:not(.has-real-cover) .vc-frame::before {
+  top: 4px;
+  left: 5px;
+}
+.vintage-cover:not(.has-real-cover) .vc-frame::after {
+  bottom: 4px;
+  right: 5px;
+}
+
+/* Penguin Clothbound diamond micro-foil background pattern variant */
+.vintage-cover:not(.has-real-cover).design-clothbound::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(45deg, var(--vc-foil) 1px, transparent 1px),
+    linear-gradient(-45deg, var(--vc-foil) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Osprey Campaign / Military History authoritative header rule treatment */
+.vintage-cover:not(.has-real-cover).design-campaign .vc-title-block {
+  border-top: 2px solid var(--vc-foil);
+  border-bottom: 1px solid var(--vc-foil-soft);
+  padding: 8px 4px 7px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 2px;
+}
+
+/* Raised engraved title lettering */
+.vintage-cover:not(.has-real-cover) .vc-title {
+  letter-spacing: 0.055em;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.58), 0 -0.5px 0 rgba(255, 240, 200, 0.2);
+}
+
+/* Ensure REAL ORIGINAL COVER artwork shines cleanly on binding! */
+.vintage-cover.has-real-cover {
+  padding: 0 !important;
+  overflow: hidden;
+}
+.vintage-cover.has-real-cover .vc-frame,
+.vintage-cover.has-real-cover::before,
+.vintage-cover.has-real-cover::after {
+  display: none !important;
+}
+.wr-lead-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+.vintage-cover.has-real-cover .vc-spine-groove {
+  z-index: 3;
+  opacity: 0.65;
+}
+.vintage-cover.has-real-cover .vc-sheen {
+  z-index: 4;
+}
+
+/* ---- Enhanced Vertical Spine on Conveyor Belt (Title + Author!) ---- */
+.rb-spine {
+  padding: 16px 5px 14px;
+}
+.rb-spine-title {
+  margin: 10px 0 6px !important;
+  flex: 1 1 auto !important;
+}
+.rb-spine-author {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 8.6px;
+  letter-spacing: 0.45px;
+  color: var(--vc-foil, #e4b66a);
+  opacity: 0.82;
+  max-height: 28%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.48);
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+/* ---- Back-to-Racks breadcrumb pill inside web-app conveyor belt topbar ---- */
+.lib-back-racks-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: rgba(25, 18, 12, 0.56);
+  border: 1px solid rgba(235, 200, 140, 0.28);
+  color: #f4ead6;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+}
+.lib-back-racks-btn:hover {
+  background: rgba(45, 31, 18, 0.78);
+  border-color: rgba(242, 208, 146, 0.52);
+  transform: translateY(-1px);
+}
+body.ambience-sunlight .lib-back-racks-btn {
+  background: rgba(255, 249, 238, 0.76);
+  border-color: rgba(112, 78, 42, 0.26);
+  color: #3a2614;
+}
+body.ambience-sunlight .lib-back-racks-btn:hover {
+  background: rgba(255, 252, 245, 0.94);
+}
+.lib-floor-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: rgba(244, 232, 208, 0.76);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+body.ambience-sunlight .lib-floor-crumb {
+  color: rgba(66, 44, 22, 0.72);
+}
+
+/* ==========================================================================
+   2. GLOBAL SEARCH ON RACKS LANDING PAGE
+   ========================================================================== */
+
+.racks-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.racks-search-input-box {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  width: clamp(160px, 18vw, 240px);
+  border-radius: 999px;
+  background: rgba(20, 16, 13, 0.42);
+  border: 1px solid rgba(244, 226, 190, 0.2);
+  backdrop-filter: blur(10px);
+  transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+}
+
+.racks-search-input-box:focus-within {
+  width: clamp(220px, 24vw, 310px);
+  background: rgba(22, 17, 13, 0.76);
+  border-color: rgba(242, 208, 146, 0.56);
+}
+
+.racks-search-input-box svg {
+  flex-shrink: 0;
+  color: rgba(246, 234, 208, 0.72);
+}
+
+#racks-global-search {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f6efe2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 13.5px;
+}
+
+#racks-global-search::placeholder {
+  color: rgba(246, 234, 208, 0.52);
+  font-style: italic;
+}
+
+body.ambience-sunlight .racks-search-input-box {
+  background: rgba(255, 250, 240, 0.72);
+  border-color: rgba(112, 78, 42, 0.22);
+}
+body.ambience-sunlight .racks-search-input-box svg,
+body.ambience-sunlight #racks-global-search {
+  color: #322112;
+}
+body.ambience-sunlight #racks-global-search::placeholder {
+  color: rgba(66, 44, 22, 0.52);
+}
+
+/* Search Results Popover */
+.racks-search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(390px, 88vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(28, 22, 17, 0.96);
+  border: 1px solid rgba(235, 200, 140, 0.26);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.racks-search-results.hidden {
+  display: none;
+}
+
+.rs-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #f4ead6;
+  transition: background 0.16s ease;
+}
+.rs-item:hover {
+  background: rgba(235, 200, 140, 0.14);
+}
+
+.rs-swatch {
+  position: relative;
+  width: 28px;
+  height: 40px;
+  border-radius: 2px 3px 3px 2px;
+  background: var(--vc-bg, #344459);
+  border: 1px solid rgba(255, 232, 188, 0.24);
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.rs-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rs-text {
+  min-width: 0;
+  flex: 1;
+}
+.rs-text strong {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #f9f3e6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rs-text small {
+  display: block;
+  font-size: 11.5px;
+  color: rgba(244, 234, 214, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rs-loc {
+  font-size: 10.5px;
+  color: rgba(235, 200, 140, 0.8);
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(235, 200, 140, 0.12);
+}
+.rs-empty {
+  padding: 18px 12px;
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: rgba(244, 234, 214, 0.56);
+}
+
+/* ==========================================================================
+   3. VIDEO-EXACT WOODEN BOOKCASE CAROUSEL & DUAL-AXIS SPRING SCROLLING
+      Syncs live with ALL 4 web-app ambience modes:
+      lamp (Candle) | study (Study Lamp) | fire (Firewood) | sunlight (11 AM)
+   ========================================================================== */
+
+#racks-view {
+  --rack-wood-hi: #bd945f;
+  --rack-wood-mid: #936b3d;
+  --rack-wood-deep: #614221;
+  --rack-wood-back: #714e2c;
+  --rack-wood-back-dark: #472f18;
+  --rack-edge-hi: rgba(255, 230, 186, 0.38);
+  --rack-lamp-opacity: 1;
+  --rack-lamp-tint: rgba(255, 226, 158, 0.44);
+  --rack-title-ink: #f8f3e9;
+  --rack-sub-ink: rgba(246, 239, 226, 0.48);
+  --rack-wall-top: #444a52;
+  --rack-wall-bottom: #2c3036;
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body.ambience-study #racks-view {
+  --rack-lamp-tint: rgba(255, 232, 144, 0.5);
+  --rack-wall-top: #3e4248;
+  --rack-wall-bottom: #25282c;
+}
+body.ambience-fire #racks-view {
+  --rack-lamp-tint: rgba(255, 160, 76, 0.5);
+  --rack-wall-top: #3c2b22;
+  --rack-wall-bottom: #201510;
+}
+body.ambience-sunlight #racks-view {
+  --rack-lamp-opacity: 0.28;
+  --rack-lamp-tint: rgba(255, 248, 226, 0.38);
+  --rack-title-ink: #2e1e10;
+  --rack-sub-ink: rgba(54, 36, 18, 0.56);
+  --rack-wall-top: #e8decb;
+  --rack-wall-bottom: #cbb99b;
+}
+
+/* Sync wood finish to web-app Table Surface setting */
+body[data-table="walnut"] #racks-view {
+  --rack-wood-hi: #8f653e;
+  --rack-wood-mid: #684526;
+  --rack-wood-deep: #412915;
+  --rack-wood-back: #4e331c;
+  --rack-wood-back-dark: #2f1d0f;
+}
+body[data-table="mahogany"] #racks-view {
+  --rack-wood-hi: #8f4d38;
+  --rack-wood-mid: #673221;
+  --rack-wood-deep: #401b10;
+  --rack-wood-back: #4d2318;
+  --rack-wood-back-dark: #2d120b;
+}
+body[data-table="oak"] #racks-view {
+  --rack-wood-hi: #c49862;
+  --rack-wood-mid: #9a7040;
+  --rack-wood-deep: #6b4926;
+  --rack-wood-back: #7d5833;
+  --rack-wood-back-dark: #54391e;
+}
+body[data-table="slate"] #racks-view {
+  --rack-wood-hi: #807870;
+  --rack-wood-mid: #5d554e;
+  --rack-wood-deep: #3d3732;
+  --rack-wood-back: #46403a;
+  --rack-wood-back-dark: #2a2521;
+}
+body[data-table="leather"] #racks-view {
+  --rack-wood-hi: #834a43;
+  --rack-wood-mid: #5e2f29;
+  --rack-wood-deep: #3c1a16;
+  --rack-wood-back: #48211d;
+  --rack-wood-back-dark: #29110f;
+}
+
+.racks-room-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 56% at 50% 22%, rgba(255, 224, 178, 0.08), transparent 68%),
+    linear-gradient(180deg, var(--rack-wall-top) 0%, var(--rack-wall-bottom) 100%);
+  opacity: 0.72;
+}
+body.ambience-sunlight .racks-room-veil {
+  opacity: 0.42;
+}
+
+/* Whisper-quiet floating top bar matching reference video */
+.racks-topbar {
+  position: relative;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: auto minmax(200px, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 0;
+}
+
+.racks-title-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.racks-crumb {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--rack-sub-ink);
+  margin-bottom: 1px;
+}
+
+/* Editorial serif carousel titles (like video: italic faded neighbors flanking crisp center!) */
+.racks-cat-carousel-titles {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.rack-cat-title-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(20px, 2.3vw, 30px);
+  color: var(--rack-sub-ink);
+  padding: 2px 12px;
+  will-change: transform, opacity;
+  transition: color 0.3s ease;
+}
+
+.rack-cat-title-btn:hover {
+  color: var(--rack-title-ink);
+}
+
+.rack-cat-title-btn.active {
+  font-style: normal;
+  font-size: clamp(28px, 3.6vw, 46px);
+  color: var(--rack-title-ink);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.32);
+}
+
+/* ---- Continuous 3D Depth-Carousel Stage (NO native scrollbar!) ---- */
+.racks-carousel-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  z-index: 5;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.racks-carousel-stage.is-dragging {
+  cursor: grabbing;
+}
+
+/* Floating Left / Right Arrows */
+.racks-arrow {
+  position: fixed;
+  top: 54%;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 44px;
+  height: 76px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 16, 14, 0.22);
+  border: 1px solid rgba(255, 240, 210, 0.1);
+  color: rgba(250, 242, 224, 0.68);
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.racks-arrow:hover {
+  background: rgba(22, 18, 14, 0.56);
+  color: #fff;
+}
+.racks-arrow.prev { left: 14px; }
+.racks-arrow.next { right: 14px; }
+.racks-arrow.is-hidden { opacity: 0; pointer-events: none; }
+
+body.ambience-sunlight .racks-arrow {
+  background: rgba(255, 250, 240, 0.58);
+  border-color: rgba(90, 62, 32, 0.18);
+  color: #3e2a16;
+}
+
+/* ---- Individual Wooden Bookcase Unit (positioned by rAF spring physics!) ---- */
+.wooden-rack {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  width: min(76vw, 850px);
+  height: calc(100% - 28px);
+  min-height: 440px;
+  max-height: 780px;
+  display: flex;
+  flex-direction: column;
+  transform-origin: center bottom;
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+}
+
+.wooden-rack.is-active {
+  cursor: default;
+}
+
+/* Brass Picture Light mounted cleanly above crown molding */
+.wr-picture-lamp {
+  position: absolute;
+  top: -31px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 46px;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.wr-lamp-arms {
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  display: flex;
+  justify-content: space-between;
+}
+.wr-lamp-arm {
+  width: 11px;
+  height: 25px;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(90deg, #543c14, #d2ad5e 45%, #f5dfa0 60%, #5c4318);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.48);
+}
+.wr-lamp-hood {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  height: 15px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #4a3512, #bc964c 28%, #e6cb86 52%, #63491a 88%, #34240b);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 240, 198, 0.56);
+}
+.wr-lamp-strip {
+  position: absolute;
+  top: 29px;
+  left: 4%;
+  right: 4%;
+  height: 4.5px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, rgba(255, 224, 160, 0.6), #fff8df 20%, #fffdf0 50%, #fff8df 80%, rgba(255, 224, 160, 0.6));
+  opacity: var(--rack-lamp-opacity);
+  box-shadow: 0 0 16px var(--rack-lamp-tint), 0 8px 30px var(--rack-lamp-tint);
+}
+.wr-lamp-cone {
+  position: absolute;
+  top: 31px;
+  left: -14%;
+  right: -14%;
+  height: 290px;
+  background: radial-gradient(ellipse 52% 62% at 50% 0%, var(--rack-lamp-tint) 0%, transparent 78%);
+  mix-blend-mode: screen;
+  opacity: var(--rack-lamp-opacity);
+}
+
+/* Pure, clean heirloom Crown Molding Cornice (NO clutter buttons!) */
+.wr-crown {
+  position: relative;
+  z-index: 8;
+  flex-shrink: 0;
+}
+.wr-crown-cap {
+  height: 11px;
+  margin: 0 -22px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, #e0c18e, var(--rack-wood-hi) 38%, var(--rack-wood-deep));
+  box-shadow: inset 0 1px 0 rgba(255, 238, 204, 0.5), 0 3px 7px rgba(0, 0, 0, 0.36);
+}
+.wr-crown-cove {
+  height: 13px;
+  margin: 0 -10px;
+  background: linear-gradient(180deg, var(--rack-wood-deep), var(--rack-wood-hi) 46%, var(--rack-wood-deep));
+}
+.wr-crown-frieze {
+  height: 28px;
+  background:
+    repeating-linear-gradient(2deg, transparent, rgba(35, 18, 6, 0.16) 3px, transparent 9px),
+    linear-gradient(180deg, var(--rack-wood-hi), var(--rack-wood-mid) 58%, var(--rack-wood-deep));
+  border-bottom: 1px solid rgba(20, 12, 5, 0.55);
+  box-shadow: inset 0 -1px 0 var(--rack-edge-hi), 0 9px 20px rgba(0, 0, 0, 0.44);
+}
+
+/* Bookcase Frame Body */
+.wr-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  box-shadow: 0 30px 72px rgba(0, 0, 0, 0.58);
+}
+
+.wr-stile {
+  width: clamp(28px, 3.6vw, 42px);
+  flex-shrink: 0;
+  background:
+    repeating-linear-gradient(91deg, transparent, rgba(38, 22, 8, 0.2) 2px, transparent 8px),
+    linear-gradient(90deg, var(--rack-wood-deep), var(--rack-wood-hi) 22%, var(--rack-wood-mid) 62%, var(--rack-wood-deep));
+  z-index: 6;
+}
+.wr-stile.left {
+  border-right: 1px solid rgba(20, 11, 4, 0.45);
+  box-shadow: inset -3px 0 8px rgba(0, 0, 0, 0.28), 8px 0 20px rgba(0, 0, 0, 0.34);
+}
+.wr-stile.right {
+  border-left: 1px solid rgba(20, 11, 4, 0.45);
+  box-shadow: inset 3px 0 8px rgba(0, 0, 0, 0.28), -8px 0 20px rgba(0, 0, 0, 0.34);
+}
+
+/* Fixed recessed beadboard interior cabinet — floors glide smoothly inside! */
+.wr-cabinet-window {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--rack-wood-back);
+  background-image:
+    linear-gradient(180deg, rgba(16, 9, 3, 0.58) 0%, transparent 18%),
+    linear-gradient(90deg, rgba(16, 9, 3, 0.48) 0%, transparent 9%, transparent 91%, rgba(16, 9, 3, 0.48) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(22, 12, 4, 0.36) 0px,
+      rgba(22, 12, 4, 0.16) 2px,
+      rgba(255, 224, 174, 0.06) 3px,
+      transparent 5px,
+      transparent 72px
+    ),
+    linear-gradient(180deg, var(--rack-wood-back), var(--rack-wood-back-dark));
+}
+
+/* Soft recessed inner top shadow under crown molding (kept subtle so scrolling stays clean) */
+.wr-cabinet-window::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  z-index: 8;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 8, 3, 0.28) 0%, transparent 100%);
+}
+
+/* Warm downward glow pool washed across top beadboard */
+.wr-cabinet-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 76% 42% at 50% 0%, rgba(255, 228, 172, 0.25) 0%, transparent 74%);
+  opacity: var(--rack-lamp-opacity);
+}
+
+/* Vertically translating stack of oak shelves + books (spring-driven, ZERO scrollbar!) */
+.wr-floors-track {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  will-change: transform, filter;
+  transition: filter 0.18s ease;
+}
+
+.wr-floors-track.is-scrolling {
+  filter: none;
+}
+
+/* Subtle floating floor-position dots on right inner edge when rack has >2 floors */
+.wr-floor-pager {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 6px 4px;
+  border-radius: 99px;
+  background: rgba(16, 10, 4, 0.28);
+  backdrop-filter: blur(4px);
+}
+.wr-floor-pager button {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(248, 232, 198, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.wr-floor-pager button.active {
+  background: #f5dfb0;
+  transform: scale(1.4);
+}
+
+/* ---- Individual Floor Bay (clean museum framing like reference video!) ---- */
+.wr-floor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: clamp(248px, 34vh, 300px);
+  flex-shrink: 0;
+  cursor: pointer;
+  justify-content: flex-end;
+  transition: background 0.22s ease;
+}
+
+.wr-floor:hover {
+  background: rgba(255, 228, 172, 0.055);
+}
+
+.wr-floor.drag-over {
+  outline: 2px dashed #efd296;
+  outline-offset: -6px;
+  background: rgba(239, 210, 150, 0.14);
+}
+
+/* Group sitting flush on the oak shelf plank with protruding cream Index Tabs */
+.wr-floor-books {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 36px clamp(20px, 3vw, 38px) 0;
+  flex: 1;
+  min-height: 0;
+  z-index: 3;
+}
+
+/* Video-exact two-tier cream archival index divider tabs peeking above books */
+.wr-tabs-stack {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.wr-tab-parent,
+.wr-tab-sub {
+  position: absolute;
+  left: 0;
+  padding: 3px 9px 10px;
+  background: linear-gradient(180deg, #eee6d5, #d5cbb3);
+  color: #261f16;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 2px 3px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 2px 2px 6px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+}
+
+.wr-tab-parent {
+  bottom: calc(100% + 1px);
+  z-index: 0;
+  background: linear-gradient(180deg, #e2dac6, #c8bea6);
+  font-size: 9px;
+}
+
+.wr-tab-sub {
+  bottom: calc(100% - 14px);
+  z-index: 1;
+}
+
+/* Larger museum-scale Lead Vintage Cover (shows real coverDataUrl if present!) */
+.wr-lead-cover {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 clamp(128px, 13.5vw, 154px);
+  height: clamp(174px, 24vh, 212px);
+  border-radius: 2px 4px 4px 2px;
+  box-shadow: -3px 0 9px rgba(0, 0, 0, 0.34), 6px 5px 18px rgba(0, 0, 0, 0.58);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.2, 0.95, 0.28, 1), box-shadow 0.28s ease;
+}
+
+.wr-floor:hover .wr-lead-cover {
+  transform: translateY(-5px);
+  box-shadow: -3px 0 10px rgba(0, 0, 0, 0.36), 10px 12px 26px rgba(0, 0, 0, 0.64);
+}
+
+.wr-lead-cover .vintage-cover {
+  width: 100%;
+  height: 100%;
+  padding: 10px 9px 10px 15px;
+}
+.wr-lead-cover .vc-frame {
+  padding: 10px 8px;
+  gap: 5px;
+}
+.wr-lead-cover .vc-title {
+  font-size: 12.5px !important;
+  line-height: 1.16 !important;
+}
+.wr-lead-cover .vc-subtitle {
+  font-size: 8px !important;
+}
+.wr-lead-cover .vc-emblem {
+  width: 38px !important;
+  height: 38px !important;
+}
+.wr-lead-cover .vc-meta {
+  font-size: 7.5px !important;
+}
+
+/* Flush Vertical Book Spines (shows BOTH title & author!) */
+.wr-mini-spine {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 clamp(28px, 3vw, 35px);
+  height: calc(clamp(170px, 23.5vh, 206px) * var(--h-scale, 1));
+  border-radius: 2px 2px 1px 1px;
+  background: var(--vc-bg, linear-gradient(155deg, #355244, #16261f));
+  color: var(--vc-foil, #e6cb8e);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset -5px 0 8px rgba(0, 0, 0, 0.36),
+    inset 3px 0 6px rgba(255, 255, 255, 0.1),
+    3px 0 10px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 2px;
+  overflow: hidden;
+  transition: transform 0.24s ease, filter 0.2s ease;
+}
+
+.wr-mini-spine:hover {
+  transform: translateY(-7px);
+  filter: brightness(1.1);
+}
+
+.wr-mini-spine-band {
+  width: 100%;
+  height: 1.5px;
+  background: var(--vc-foil-soft, rgba(230, 203, 142, 0.56));
+  flex-shrink: 0;
+}
+
+.wr-mini-spine-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.52);
+}
+
+.wr-mini-spine-title {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 66%;
+}
+
+.wr-mini-spine-author {
+  font-size: 7.4px;
+  font-style: italic;
+  opacity: 0.82;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 30%;
+}
+
+/* Archival Cloth Slipcase Box at end of collection (matches video SOURCES box!) */
+.wr-slipcase-end {
+  position: relative;
+  z-index: 2;
+  margin-left: 16px;
+  box-sizing: border-box;
+  flex: 0 0 clamp(114px, 11.2vw, 138px);
+  width: clamp(114px, 11.2vw, 138px);
+  height: clamp(166px, 23vh, 202px);
+  border-radius: 2px 3px 2px 2px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, transparent 1px, transparent 3px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.34), transparent 22%, rgba(0, 0, 0, 0.36)),
+    var(--vc-bg, #233c2a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 5px 4px 16px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 11px 14px;
+}
+.wr-slipcase-end::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  right: -1px;
+  height: 30px;
+  border-bottom: 1.5px solid rgba(0, 0, 0, 0.52);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+.wr-slipcase-end.is-bundle {
+  cursor: pointer;
+  transition: transform 0.26s cubic-bezier(0.2, 0.95, 0.28, 1), filter 0.22s ease, box-shadow 0.24s ease;
+}
+.wr-slipcase-end.is-bundle:hover {
+  transform: translateY(-7px) scale(1.03);
+  filter: brightness(1.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 8px 14px 26px rgba(0, 0, 0, 0.62);
+}
+.wr-slipcase-author {
+  display: block;
+  margin-top: 3px;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 8.5px;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  opacity: 0.78;
+}
+.wr-slipcase-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 92px;
+  padding: 9px 7px 8px;
+  background: linear-gradient(180deg, #ede5d4, #d6ccb4);
+  color: #211c16;
+  text-align: center;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px rgba(40, 30, 20, 0.15), 0 2px 5px rgba(0, 0, 0, 0.3);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  word-break: normal;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.wr-slipcase-card span {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  opacity: 0.72;
+}
+.wr-slipcase-ring {
+  margin-top: auto;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f5df9f, #b88e42 46%, #4b3512 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wr-slipcase-ring::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #14110e;
+}
+
+.wr-empty-floor {
+  margin: auto 0;
+  padding: 20px 16px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: rgba(246, 232, 204, 0.56);
+}
+
+/* Thick Horizontal Honey-Oak Shelf Plank */
+.wr-plank {
+  position: relative;
+  height: 21px;
+  flex-shrink: 0;
+  background:
+    repeating-linear-gradient(1deg, transparent, rgba(42, 24, 8, 0.24) 2px, transparent 8px),
+    linear-gradient(180deg, var(--rack-wood-hi), var(--rack-wood-mid) 54%, var(--rack-wood-deep));
+  border-top: 1px solid var(--rack-edge-hi);
+  border-bottom: 1px solid rgba(18, 10, 4, 0.65);
+  box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.34), 0 10px 20px rgba(0, 0, 0, 0.44);
+}
+/* Subtle reflection strip on front edge of shelf plank (removed harsh moving shadow above plank) */
+.wr-plank::before {
+  display: none;
+}
+
+/* Whisper-quiet bottom footer dots */
+.racks-footer {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 16px 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12px;
+  color: var(--rack-sub-ink);
+  pointer-events: none;
+}
+.racks-dots {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+.racks-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rack-sub-ink);
+  opacity: 0.45;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+.racks-dot.active {
+  opacity: 1;
+  transform: scale(1.35);
+  background: var(--rack-title-ink);
+}
+
+/* Add Category / Floor / Book Modal */
+.rack-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 6, 0.66);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.rack-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.rack-modal-card {
+  width: min(460px, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: #241e18;
+  border: 1px solid rgba(232, 198, 134, 0.24);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72);
+  color: #f4ead6;
+}
+.rack-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.rack-modal-head h3 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+.rack-modal-body {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rack-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rack-field label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(244, 234, 214, 0.65);
+}
+.rack-field input,
+.rack-field select,
+.rack-field textarea {
+  padding: 8px 11px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f6eedc;
+  font-size: 13.5px;
+  outline: none;
+}
+.rack-field select option {
+  background: #241e18;
+}
+.rack-modal-tabs {
+  display: flex;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px;
+  border-radius: 8px;
+}
+.rack-modal-tab {
+  flex: 1;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: rgba(244, 234, 214, 0.64);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.rack-modal-tab.active {
+  background: rgba(232, 196, 132, 0.22);
+  color: #f6dca6;
+  font-weight: 600;
+}
+.rack-btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+.rack-btn-primary {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #d8b26a;
+  color: #20160b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .wooden-rack {
+    width: 92vw;
+  }
+  .racks-search-input-box {
+    width: 128px;
+  }
+  .racks-arrow {
+    display: none;
+  }
+}
